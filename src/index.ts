@@ -9,6 +9,7 @@ import { requireAuth } from "./middleware/auth.js";
 import { registerAccountTools } from "./tools/account.tools.js";
 import { registerTransactionTools } from "./tools/transaction.tools.js";
 import { registerUser } from "./services/user.service.js";
+import { registerCategoryTools } from "./tools/category.tools.js";
 
 const app = express();
 
@@ -87,11 +88,12 @@ const handler = createMcpHandler(async (ctx) => {
     })
   );
 
-  if (auth0Sub && !auth0Sub.endsWith("@clients")) {
-    await registerUser(auth0Sub);
-    registerAccountTools(server, auth0Sub);
-    registerTransactionTools(server, auth0Sub);
-  }
+if (auth0Sub && !auth0Sub.endsWith("@clients")) {
+  await registerUser(auth0Sub);
+  registerAccountTools(server, auth0Sub);
+  registerTransactionTools(server, auth0Sub);
+  registerCategoryTools(server, auth0Sub);
+}
 
   return server;
 });
