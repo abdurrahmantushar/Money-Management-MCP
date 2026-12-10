@@ -1,4 +1,4 @@
-
+import { getOAuthProtectedResourceMetadataUrl } from "@modelcontextprotocol/express";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { requireBearerAuth } from "@modelcontextprotocol/express";
 import type { OAuthTokenVerifier } from "@modelcontextprotocol/express";
@@ -55,7 +55,12 @@ const verifier: OAuthTokenVerifier = {
   },
 };
 
+const mcpServerUrl = new URL(
+  "https://money-management-mcp-production.up.railway.app/mcp"
+);
+
 export const requireAuth = requireBearerAuth({
   verifier,
-  expectedResource: new URL(audience),
+  expectedResource: mcpServerUrl,
+  resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(mcpServerUrl),
 });

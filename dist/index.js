@@ -1,20 +1,36 @@
 import express from "express";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { toNodeHandler } from "@modelcontextprotocol/node";
+import { mcpAuthMetadataRouter, } from "@modelcontextprotocol/express";
 import * as z from "zod/v4";
 import { requireAuth } from "./middleware/auth.js";
 import { registerAccountTools } from "./tools/account.tools.js";
 const app = express();
+const mcpServerUrl = new URL("https://money-management-mcp-production.up.railway.app/mcp");
+const oauthMetadata = {
+    issuer: "https://dev-kq65o5qfetcaqc7p.us.auth0.com/",
+    authorization_endpoint: "https://dev-kq65o5qfetcaqc7p.us.auth0.com/authorize",
+    token_endpoint: "https://dev-kq65o5qfetcaqc7p.us.auth0.com/oauth/token",
+    jwks_uri: "https://dev-kq65o5qfetcaqc7p.us.auth0.com/.well-known/jwks.json",
+    response_types_supported: ["code"],
+    grant_types_supported: ["authorization_code", "refresh_token"],
+    token_endpoint_auth_methods_supported: ["none"],
+    code_challenge_methods_supported: ["S256"],
+    client_id_metadata_document_supported: true,
+};
+app.use(mcpAuthMetadataRouter({
+    oauthMetadata,
+    resourceServerUrl: mcpServerUrl,
+}));
 app.use(express.json());
-export const handler = createMcpHandler((ctx) => {
-    const authInfo = ctx.authInfo;
-    const userId = typeof authInfo?.extra?.userId === "string"
-        ? authInfo.extra.userId
-        : null;
+const handler = createMcpHandler((ctx) => {
     const server = new McpServer({
         name: "money-management-mcp",
         version: "1.0.0",
     });
+    const auth0Sub = typeof ctx.authInfo?.extra?.userId === "string"
+        ? ctx.authInfo.extra.userId
+        : null;
     server.registerTool("server_status", {
         description: "Check the status of the Money Management MCP Server",
         inputSchema: z.object({}),
@@ -34,15 +50,15 @@ export const handler = createMcpHandler((ctx) => {
             {
                 type: "text",
                 text: JSON.stringify({
-                    userId,
-                    clientId: authInfo?.clientId ?? null,
-                    scopes: authInfo?.scopes ?? [],
+                    userId: auth0Sub,
+                    clientId: ctx.authInfo?.clientId ?? null,
+                    scopes: ctx.authInfo?.scopes ?? [],
                 }),
             },
         ],
     }));
-    if (userId && !userId.endsWith("@clients")) {
-        registerAccountTools(server, userId);
+    if (auth0Sub && !auth0Sub.endsWith("@clients")) {
+        registerAccountTools(server, auth0Sub);
     }
     return server;
 });
