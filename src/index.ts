@@ -93,6 +93,9 @@ if (auth0Sub && !auth0Sub.endsWith("@clients")) {
   registerAccountTools(server, auth0Sub);
   registerTransactionTools(server, auth0Sub);
   registerCategoryTools(server, auth0Sub);
+
+  console.log("Registered tools for:", auth0Sub);
+  console.log("Category tools registration completed");
 }
 
   return server;
