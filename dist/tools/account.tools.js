@@ -54,4 +54,51 @@ export function registerAccountTools(server, auth0Sub) {
             };
         }
     });
+    server.registerTool("list_accounts", {
+        description: "List all financial accounts belonging to the authenticated user.",
+        inputSchema: z.object({}),
+    }, async () => {
+        try {
+            const user = await getAuthenticatedUser(auth0Sub);
+            const accounts = await prisma.account.findMany({
+                where: {
+                    userId: user.id,
+                },
+                orderBy: {
+                    name: "asc",
+                },
+            });
+            return {
+                content: [
+                    {
+                        type: "text",
+                        text: JSON.stringify({
+                            message: "Accounts retrieved successfully",
+                            total: accounts.length,
+                            accounts: accounts.map((account) => ({
+                                id: account.id,
+                                name: account.name,
+                                type: account.type,
+                                currency: account.currency,
+                                openingBalance: account.openingBalance.toString(),
+                            })),
+                        }),
+                    },
+                ],
+            };
+        }
+        catch (error) {
+            return {
+                content: [
+                    {
+                        type: "text",
+                        text: error instanceof Error
+                            ? error.message
+                            : "Failed to retrieve accounts",
+                    },
+                ],
+                isError: true,
+            };
+        }
+    });
 }
