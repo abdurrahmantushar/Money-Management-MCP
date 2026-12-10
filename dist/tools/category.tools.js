@@ -89,8 +89,11 @@ export function registerCategoryTools(server, auth0Sub) {
             categoryId: z.string().min(1),
             name: z.string().min(1).max(100).optional(),
             type: z.enum(["INCOME", "EXPENSE"]).optional(),
-        }).refine((data) => data.name !== undefined || data.type !== undefined, "At least one field must be provided."),
+        }),
     }, async ({ categoryId, name, type }) => {
+        if (name === undefined && type === undefined) {
+            throw new Error("At least one field must be provided.");
+        }
         try {
             const user = await getAuthenticatedUser(auth0Sub);
             const existingCategory = await prisma.category.findFirst({
