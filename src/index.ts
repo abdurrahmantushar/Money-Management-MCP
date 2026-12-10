@@ -7,6 +7,7 @@ import { mcpAuthMetadataRouter } from "@modelcontextprotocol/express";
 import * as z from "zod/v4";
 import { requireAuth } from "./middleware/auth.js";
 import { registerAccountTools } from "./tools/account.tools.js";
+import { registerTransactionTools } from "./tools/transaction.tools.js";
 import { registerUser } from "./services/user.service.js";
 
 const app = express();
@@ -89,6 +90,7 @@ const handler = createMcpHandler(async (ctx) => {
   if (auth0Sub && !auth0Sub.endsWith("@clients")) {
     await registerUser(auth0Sub);
     registerAccountTools(server, auth0Sub);
+    registerTransactionTools(server, auth0Sub);
   }
 
   return server;
