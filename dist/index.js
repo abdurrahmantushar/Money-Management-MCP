@@ -1,10 +1,11 @@
 import express from "express";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { toNodeHandler } from "@modelcontextprotocol/node";
-import { mcpAuthMetadataRouter, } from "@modelcontextprotocol/express";
+import { mcpAuthMetadataRouter } from "@modelcontextprotocol/express";
 import * as z from "zod/v4";
 import { requireAuth } from "./middleware/auth.js";
 import { registerAccountTools } from "./tools/account.tools.js";
+import { registerUser } from "./services/user.service.js";
 const app = express();
 const mcpServerUrl = new URL("https://money-management-mcp-production.up.railway.app/mcp");
 const oauthMetadata = {
@@ -23,7 +24,7 @@ app.use(mcpAuthMetadataRouter({
     resourceServerUrl: mcpServerUrl,
 }));
 app.use(express.json());
-const handler = createMcpHandler((ctx) => {
+const handler = createMcpHandler(async (ctx) => {
     const server = new McpServer({
         name: "money-management-mcp",
         version: "1.0.0",
@@ -58,6 +59,7 @@ const handler = createMcpHandler((ctx) => {
         ],
     }));
     if (auth0Sub && !auth0Sub.endsWith("@clients")) {
+        await registerUser(auth0Sub);
         registerAccountTools(server, auth0Sub);
     }
     return server;

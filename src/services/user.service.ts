@@ -1,4 +1,3 @@
-
 import { prisma } from "../database/prisma.js";
 
 export async function getAuthenticatedUser(auth0Sub: string) {
@@ -7,9 +6,7 @@ export async function getAuthenticatedUser(auth0Sub: string) {
   }
 
   const user = await prisma.user.findUnique({
-    where: {
-      auth0Sub,
-    },
+    where: { auth0Sub },
     select: {
       id: true,
       name: true,
@@ -24,28 +21,16 @@ export async function getAuthenticatedUser(auth0Sub: string) {
   return user;
 }
 
-
-export async function registerUser(data: {
-  auth0Sub: string;
-  email: string;
-  name?: string;
-}) {
-  if (data.auth0Sub.endsWith("@clients")) {
+export async function registerUser(auth0Sub: string) {
+  if (auth0Sub.endsWith("@clients")) {
     throw new Error("Machine-to-machine registration is not allowed.");
   }
 
   const user = await prisma.user.upsert({
-    where: {
-      auth0Sub: data.auth0Sub,
-    },
-    update: {
-      email: data.email,
-      name: data.name,
-    },
+    where: { auth0Sub },
+    update: {},
     create: {
-      auth0Sub: data.auth0Sub,
-      email: data.email,
-      name: data.name,
+      auth0Sub,
     },
   });
 

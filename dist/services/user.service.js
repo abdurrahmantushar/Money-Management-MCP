@@ -4,9 +4,7 @@ export async function getAuthenticatedUser(auth0Sub) {
         throw new Error("Machine-to-machine authentication is not supported for financial operations.");
     }
     const user = await prisma.user.findUnique({
-        where: {
-            auth0Sub,
-        },
+        where: { auth0Sub },
         select: {
             id: true,
             name: true,
@@ -18,22 +16,15 @@ export async function getAuthenticatedUser(auth0Sub) {
     }
     return user;
 }
-export async function registerUser(data) {
-    if (data.auth0Sub.endsWith("@clients")) {
+export async function registerUser(auth0Sub) {
+    if (auth0Sub.endsWith("@clients")) {
         throw new Error("Machine-to-machine registration is not allowed.");
     }
     const user = await prisma.user.upsert({
-        where: {
-            auth0Sub: data.auth0Sub,
-        },
-        update: {
-            email: data.email,
-            name: data.name,
-        },
+        where: { auth0Sub },
+        update: {},
         create: {
-            auth0Sub: data.auth0Sub,
-            email: data.email,
-            name: data.name,
+            auth0Sub,
         },
     });
     return user;
