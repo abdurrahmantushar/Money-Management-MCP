@@ -46,7 +46,8 @@ const verifier: OAuthTokenVerifier = {
       };
 
       return authInfo;
-    } catch {
+    } catch(error) {
+      console.error("JWT Verification Error:", error);
       throw new OAuthError(
         OAuthErrorCode.InvalidToken,
         "Invalid access token"
