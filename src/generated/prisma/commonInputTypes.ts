@@ -196,6 +196,23 @@ export type EnumSavingsGoalStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumSavingsGoalStatusFilter<$PrismaModel>
 }
 
+export type EnumSavingsContributionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SavingsContributionType | Prisma.EnumSavingsContributionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SavingsContributionType[]
+  notIn?: $Enums.SavingsContributionType[]
+  not?: Prisma.NestedEnumSavingsContributionTypeFilter<$PrismaModel> | $Enums.SavingsContributionType
+}
+
+export type EnumSavingsContributionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SavingsContributionType | Prisma.EnumSavingsContributionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SavingsContributionType[]
+  notIn?: $Enums.SavingsContributionType[]
+  not?: Prisma.NestedEnumSavingsContributionTypeWithAggregatesFilter<$PrismaModel> | $Enums.SavingsContributionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSavingsContributionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSavingsContributionTypeFilter<$PrismaModel>
+}
+
 export type EnumAccountTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.AccountType | Prisma.EnumAccountTypeFieldRefInput<$PrismaModel>
   in?: $Enums.AccountType[]
@@ -457,6 +474,23 @@ export type NestedEnumSavingsGoalStatusWithAggregatesFilter<$PrismaModel = never
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumSavingsGoalStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumSavingsGoalStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumSavingsContributionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SavingsContributionType | Prisma.EnumSavingsContributionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SavingsContributionType[]
+  notIn?: $Enums.SavingsContributionType[]
+  not?: Prisma.NestedEnumSavingsContributionTypeFilter<$PrismaModel> | $Enums.SavingsContributionType
+}
+
+export type NestedEnumSavingsContributionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SavingsContributionType | Prisma.EnumSavingsContributionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.SavingsContributionType[]
+  notIn?: $Enums.SavingsContributionType[]
+  not?: Prisma.NestedEnumSavingsContributionTypeWithAggregatesFilter<$PrismaModel> | $Enums.SavingsContributionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSavingsContributionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSavingsContributionTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumAccountTypeFilter<$PrismaModel = never> = {

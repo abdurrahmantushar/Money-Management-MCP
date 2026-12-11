@@ -21,6 +21,7 @@ model User {
   transactions Transaction[]
   budgets      Budget[]
   savingsGoals SavingsGoal[]
+  savingsContributions SavingsContribution[]
   recurringTransactions RecurringTransaction[]
 }
 
@@ -50,19 +51,51 @@ model Budget {
 }
 
 model SavingsGoal {
-  id           String           @id @default(cuid())
-  name         String
-  targetAmount Decimal          @db.Decimal(15, 2)
-  currentAmount Decimal         @default(0) @db.Decimal(15, 2)
-  deadline     DateTime?
-  status       SavingsGoalStatus @default(ACTIVE)
-  createdAt    DateTime         @default(now())
-  updatedAt    DateTime         @updatedAt
+  id            String            @id @default(cuid())
+  name          String
+  description   String?           @db.VarChar(500)
+  targetAmount  Decimal           @db.Decimal(15, 2)
+  currentAmount Decimal           @default(0) @db.Decimal(15, 2)
+  currency      String            @default("BDT")
+  deadline      DateTime?
+  status        SavingsGoalStatus @default(ACTIVE)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
 
-  userId       String
-  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  contributions SavingsContribution[]
 
   @@index([userId, status])
+  @@index([userId, status, deadline])
+  @@index([userId, createdAt])
+}
+
+model SavingsContribution {
+  id         String                  @id @default(cuid())
+  amount     Decimal                 @db.Decimal(15, 2)
+  type       SavingsContributionType
+  note       String?                 @db.VarChar(500)
+  occurredAt DateTime                @default(now())
+  createdAt  DateTime                @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  goalId String
+  goal   SavingsGoal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  reversesContributionId String?
+  reversesContribution   SavingsContribution?  @relation("ContributionReversal", fields: [reversesContributionId], references: [id], onDelete: SetNull)
+  reversedBy             SavingsContribution[] @relation("ContributionReversal")
+
+  idempotencyKey String?
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, goalId, occurredAt])
+  @@index([userId, occurredAt])
+  @@index([goalId, type])
 }
 
 enum BudgetPeriod {
@@ -76,6 +109,11 @@ enum SavingsGoalStatus {
   ACTIVE
   COMPLETED
   CANCELLED
+}
+
+enum SavingsContributionType {
+  DEPOSIT
+  WITHDRAWAL
 }
 
 

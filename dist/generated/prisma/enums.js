@@ -18,6 +18,10 @@ export const SavingsGoalStatus = {
     COMPLETED: 'COMPLETED',
     CANCELLED: 'CANCELLED'
 };
+export const SavingsContributionType = {
+    DEPOSIT: 'DEPOSIT',
+    WITHDRAWAL: 'WITHDRAWAL'
+};
 export const RecurrenceFrequency = {
     DAILY: 'DAILY',
     WEEKLY: 'WEEKLY',

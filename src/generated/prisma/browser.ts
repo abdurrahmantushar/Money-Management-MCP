@@ -33,6 +33,11 @@ export type Budget = Prisma.BudgetModel
  */
 export type SavingsGoal = Prisma.SavingsGoalModel
 /**
+ * Model SavingsContribution
+ * 
+ */
+export type SavingsContribution = Prisma.SavingsContributionModel
+/**
  * Model Account
  * 
  */

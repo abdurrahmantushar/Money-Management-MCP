@@ -400,6 +400,7 @@ export const ModelName = {
   User: 'User',
   Budget: 'Budget',
   SavingsGoal: 'SavingsGoal',
+  SavingsContribution: 'SavingsContribution',
   Account: 'Account',
   Category: 'Category',
   Transaction: 'Transaction',
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "budget" | "savingsGoal" | "account" | "category" | "transaction" | "recurringTransaction"
+    modelProps: "user" | "budget" | "savingsGoal" | "savingsContribution" | "account" | "category" | "transaction" | "recurringTransaction"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -618,6 +619,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.SavingsGoalCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.SavingsGoalCountAggregateOutputType> | number
+        }
+      }
+    }
+    SavingsContribution: {
+      payload: Prisma.$SavingsContributionPayload<ExtArgs>
+      fields: Prisma.SavingsContributionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SavingsContributionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SavingsContributionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload>
+        }
+        findFirst: {
+          args: Prisma.SavingsContributionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SavingsContributionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload>
+        }
+        findMany: {
+          args: Prisma.SavingsContributionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload>[]
+        }
+        create: {
+          args: Prisma.SavingsContributionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload>
+        }
+        createMany: {
+          args: Prisma.SavingsContributionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SavingsContributionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload>
+        }
+        update: {
+          args: Prisma.SavingsContributionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SavingsContributionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SavingsContributionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SavingsContributionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SavingsContributionPayload>
+        }
+        aggregate: {
+          args: Prisma.SavingsContributionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSavingsContribution>
+        }
+        groupBy: {
+          args: Prisma.SavingsContributionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SavingsContributionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SavingsContributionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SavingsContributionCountAggregateOutputType> | number
         }
       }
     }
@@ -957,8 +1024,10 @@ export type BudgetScalarFieldEnum = (typeof BudgetScalarFieldEnum)[keyof typeof 
 export const SavingsGoalScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  description: 'description',
   targetAmount: 'targetAmount',
   currentAmount: 'currentAmount',
+  currency: 'currency',
   deadline: 'deadline',
   status: 'status',
   createdAt: 'createdAt',
@@ -967,6 +1036,22 @@ export const SavingsGoalScalarFieldEnum = {
 } as const
 
 export type SavingsGoalScalarFieldEnum = (typeof SavingsGoalScalarFieldEnum)[keyof typeof SavingsGoalScalarFieldEnum]
+
+
+export const SavingsContributionScalarFieldEnum = {
+  id: 'id',
+  amount: 'amount',
+  type: 'type',
+  note: 'note',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt',
+  userId: 'userId',
+  goalId: 'goalId',
+  reversesContributionId: 'reversesContributionId',
+  idempotencyKey: 'idempotencyKey'
+} as const
+
+export type SavingsContributionScalarFieldEnum = (typeof SavingsContributionScalarFieldEnum)[keyof typeof SavingsContributionScalarFieldEnum]
 
 
 export const AccountScalarFieldEnum = {
@@ -1074,10 +1159,24 @@ export type BudgetOrderByRelevanceFieldEnum = (typeof BudgetOrderByRelevanceFiel
 export const SavingsGoalOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
+  description: 'description',
+  currency: 'currency',
   userId: 'userId'
 } as const
 
 export type SavingsGoalOrderByRelevanceFieldEnum = (typeof SavingsGoalOrderByRelevanceFieldEnum)[keyof typeof SavingsGoalOrderByRelevanceFieldEnum]
+
+
+export const SavingsContributionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  note: 'note',
+  userId: 'userId',
+  goalId: 'goalId',
+  reversesContributionId: 'reversesContributionId',
+  idempotencyKey: 'idempotencyKey'
+} as const
+
+export type SavingsContributionOrderByRelevanceFieldEnum = (typeof SavingsContributionOrderByRelevanceFieldEnum)[keyof typeof SavingsContributionOrderByRelevanceFieldEnum]
 
 
 export const AccountOrderByRelevanceFieldEnum = {
@@ -1159,6 +1258,13 @@ export type EnumBudgetPeriodFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'SavingsGoalStatus'
  */
 export type EnumSavingsGoalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SavingsGoalStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SavingsContributionType'
+ */
+export type EnumSavingsContributionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SavingsContributionType'>
     
 
 
@@ -1350,6 +1456,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   budget?: Prisma.BudgetOmit
   savingsGoal?: Prisma.SavingsGoalOmit
+  savingsContribution?: Prisma.SavingsContributionOmit
   account?: Prisma.AccountOmit
   category?: Prisma.CategoryOmit
   transaction?: Prisma.TransactionOmit

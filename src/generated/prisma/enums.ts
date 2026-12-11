@@ -28,6 +28,14 @@ export const SavingsGoalStatus = {
 export type SavingsGoalStatus = (typeof SavingsGoalStatus)[keyof typeof SavingsGoalStatus]
 
 
+export const SavingsContributionType = {
+  DEPOSIT: 'DEPOSIT',
+  WITHDRAWAL: 'WITHDRAWAL'
+} as const
+
+export type SavingsContributionType = (typeof SavingsContributionType)[keyof typeof SavingsContributionType]
+
+
 export const RecurrenceFrequency = {
   DAILY: 'DAILY',
   WEEKLY: 'WEEKLY',

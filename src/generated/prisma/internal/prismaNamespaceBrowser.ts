@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   Budget: 'Budget',
   SavingsGoal: 'SavingsGoal',
+  SavingsContribution: 'SavingsContribution',
   Account: 'Account',
   Category: 'Category',
   Transaction: 'Transaction',
@@ -109,8 +110,10 @@ export type BudgetScalarFieldEnum = (typeof BudgetScalarFieldEnum)[keyof typeof 
 export const SavingsGoalScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  description: 'description',
   targetAmount: 'targetAmount',
   currentAmount: 'currentAmount',
+  currency: 'currency',
   deadline: 'deadline',
   status: 'status',
   createdAt: 'createdAt',
@@ -119,6 +122,22 @@ export const SavingsGoalScalarFieldEnum = {
 } as const
 
 export type SavingsGoalScalarFieldEnum = (typeof SavingsGoalScalarFieldEnum)[keyof typeof SavingsGoalScalarFieldEnum]
+
+
+export const SavingsContributionScalarFieldEnum = {
+  id: 'id',
+  amount: 'amount',
+  type: 'type',
+  note: 'note',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt',
+  userId: 'userId',
+  goalId: 'goalId',
+  reversesContributionId: 'reversesContributionId',
+  idempotencyKey: 'idempotencyKey'
+} as const
+
+export type SavingsContributionScalarFieldEnum = (typeof SavingsContributionScalarFieldEnum)[keyof typeof SavingsContributionScalarFieldEnum]
 
 
 export const AccountScalarFieldEnum = {
@@ -226,10 +245,24 @@ export type BudgetOrderByRelevanceFieldEnum = (typeof BudgetOrderByRelevanceFiel
 export const SavingsGoalOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
+  description: 'description',
+  currency: 'currency',
   userId: 'userId'
 } as const
 
 export type SavingsGoalOrderByRelevanceFieldEnum = (typeof SavingsGoalOrderByRelevanceFieldEnum)[keyof typeof SavingsGoalOrderByRelevanceFieldEnum]
+
+
+export const SavingsContributionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  note: 'note',
+  userId: 'userId',
+  goalId: 'goalId',
+  reversesContributionId: 'reversesContributionId',
+  idempotencyKey: 'idempotencyKey'
+} as const
+
+export type SavingsContributionOrderByRelevanceFieldEnum = (typeof SavingsContributionOrderByRelevanceFieldEnum)[keyof typeof SavingsContributionOrderByRelevanceFieldEnum]
 
 
 export const AccountOrderByRelevanceFieldEnum = {

@@ -70,6 +70,7 @@ export const ModelName = {
     User: 'User',
     Budget: 'Budget',
     SavingsGoal: 'SavingsGoal',
+    SavingsContribution: 'SavingsContribution',
     Account: 'Account',
     Category: 'Category',
     Transaction: 'Transaction',
@@ -109,13 +110,27 @@ export const BudgetScalarFieldEnum = {
 export const SavingsGoalScalarFieldEnum = {
     id: 'id',
     name: 'name',
+    description: 'description',
     targetAmount: 'targetAmount',
     currentAmount: 'currentAmount',
+    currency: 'currency',
     deadline: 'deadline',
     status: 'status',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     userId: 'userId'
+};
+export const SavingsContributionScalarFieldEnum = {
+    id: 'id',
+    amount: 'amount',
+    type: 'type',
+    note: 'note',
+    occurredAt: 'occurredAt',
+    createdAt: 'createdAt',
+    userId: 'userId',
+    goalId: 'goalId',
+    reversesContributionId: 'reversesContributionId',
+    idempotencyKey: 'idempotencyKey'
 };
 export const AccountScalarFieldEnum = {
     id: 'id',
@@ -190,7 +205,17 @@ export const BudgetOrderByRelevanceFieldEnum = {
 export const SavingsGoalOrderByRelevanceFieldEnum = {
     id: 'id',
     name: 'name',
+    description: 'description',
+    currency: 'currency',
     userId: 'userId'
+};
+export const SavingsContributionOrderByRelevanceFieldEnum = {
+    id: 'id',
+    note: 'note',
+    userId: 'userId',
+    goalId: 'goalId',
+    reversesContributionId: 'reversesContributionId',
+    idempotencyKey: 'idempotencyKey'
 };
 export const AccountOrderByRelevanceFieldEnum = {
     id: 'id',
