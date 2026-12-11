@@ -109,10 +109,10 @@ export function registerCategoryTools(server: McpServer, auth0Sub: string) {
             }),
         },
         async ({ categoryId, name, type }) => {
-            if (name === undefined && type === undefined) {
-                throw new Error("At least one field must be provided.");
-            }
             try {
+                if (name === undefined && type === undefined) {
+                    throw new Error("At least one field must be provided.");
+                }
                 const user = await getAuthenticatedUser(auth0Sub);
 
                 const existingCategory = await prisma.category.findFirst({

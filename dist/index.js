@@ -61,10 +61,15 @@ const handler = createMcpHandler(async (ctx) => {
         ],
     }));
     if (auth0Sub && !auth0Sub.endsWith("@clients")) {
-        await registerUser(auth0Sub);
         registerAccountTools(server, auth0Sub);
         registerTransactionTools(server, auth0Sub);
         registerCategoryTools(server, auth0Sub);
+        try {
+            await registerUser(auth0Sub);
+        }
+        catch (error) {
+            console.error("Failed to provision authenticated user:", error instanceof Error ? error.message : error);
+        }
     }
     return server;
 });
