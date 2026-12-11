@@ -28,6 +28,7 @@ model Budget {
   id        String       @id @default(cuid())
   name      String
   amount    Decimal      @db.Decimal(15, 2)
+  currency  String       @default("BDT")
   period    BudgetPeriod
   startDate DateTime
   endDate   DateTime
@@ -38,9 +39,13 @@ model Budget {
   user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   categoryId String?
-  category   Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  category   Category?   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  accountId  String?
+  account    Account?    @relation(fields: [accountId], references: [id], onDelete: SetNull)
 
   @@index([userId, startDate, endDate])
+  @@index([userId, accountId, startDate, endDate])
 }
 
 model SavingsGoal {
@@ -87,6 +92,7 @@ model Account {
   user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   transactions   Transaction[]
+  budgets        Budget[]
 }
 
 model Category {

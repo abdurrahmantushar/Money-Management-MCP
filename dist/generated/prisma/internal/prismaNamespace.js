@@ -95,13 +95,15 @@ export const BudgetScalarFieldEnum = {
     id: 'id',
     name: 'name',
     amount: 'amount',
+    currency: 'currency',
     period: 'period',
     startDate: 'startDate',
     endDate: 'endDate',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     userId: 'userId',
-    categoryId: 'categoryId'
+    categoryId: 'categoryId',
+    accountId: 'accountId'
 };
 export const SavingsGoalScalarFieldEnum = {
     id: 'id',
@@ -162,8 +164,10 @@ export const UserOrderByRelevanceFieldEnum = {
 export const BudgetOrderByRelevanceFieldEnum = {
     id: 'id',
     name: 'name',
+    currency: 'currency',
     userId: 'userId',
-    categoryId: 'categoryId'
+    categoryId: 'categoryId',
+    accountId: 'accountId'
 };
 export const SavingsGoalOrderByRelevanceFieldEnum = {
     id: 'id',

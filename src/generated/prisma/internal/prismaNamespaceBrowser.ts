@@ -91,13 +91,15 @@ export const BudgetScalarFieldEnum = {
   id: 'id',
   name: 'name',
   amount: 'amount',
+  currency: 'currency',
   period: 'period',
   startDate: 'startDate',
   endDate: 'endDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   userId: 'userId',
-  categoryId: 'categoryId'
+  categoryId: 'categoryId',
+  accountId: 'accountId'
 } as const
 
 export type BudgetScalarFieldEnum = (typeof BudgetScalarFieldEnum)[keyof typeof BudgetScalarFieldEnum]
@@ -190,8 +192,10 @@ export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnu
 export const BudgetOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
+  currency: 'currency',
   userId: 'userId',
-  categoryId: 'categoryId'
+  categoryId: 'categoryId',
+  accountId: 'accountId'
 } as const
 
 export type BudgetOrderByRelevanceFieldEnum = (typeof BudgetOrderByRelevanceFieldEnum)[keyof typeof BudgetOrderByRelevanceFieldEnum]
