@@ -21,6 +21,7 @@ model User {
   transactions Transaction[]
   budgets      Budget[]
   savingsGoals SavingsGoal[]
+  recurringTransactions RecurringTransaction[]
 }
 
 
@@ -93,6 +94,7 @@ model Account {
 
   transactions   Transaction[]
   budgets        Budget[]
+  recurringTransactions RecurringTransaction[]
 }
 
 model Category {
@@ -107,6 +109,8 @@ model Category {
 
   transactions Transaction[]
   budgets Budget[]
+  recurringTransactions RecurringTransaction[]
+
   @@unique([userId, name, type])
 }
 
@@ -127,6 +131,41 @@ model Transaction {
 
   categoryId  String?
   category    Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+}
+
+model RecurringTransaction {
+  id             String              @id @default(cuid())
+  amount         Decimal             @db.Decimal(15, 2)
+  type           TransactionType
+  description    String?
+  frequency      RecurrenceFrequency
+  startDate      DateTime
+  nextOccurrence DateTime
+  endDate        DateTime?
+  isActive       Boolean             @default(true)
+  pausedAt       DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  userId         String
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  accountId      String
+  account        Account             @relation(fields: [accountId], references: [id], onDelete: Restrict)
+
+  categoryId     String?
+  category       Category?           @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isActive, nextOccurrence])
+  @@index([userId, accountId])
+  @@index([userId, frequency])
+}
+
+enum RecurrenceFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
 }
 
 enum AccountType {

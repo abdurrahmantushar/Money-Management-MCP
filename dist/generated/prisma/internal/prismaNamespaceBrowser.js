@@ -44,7 +44,8 @@ export const ModelName = {
     SavingsGoal: 'SavingsGoal',
     Account: 'Account',
     Category: 'Category',
-    Transaction: 'Transaction'
+    Transaction: 'Transaction',
+    RecurringTransaction: 'RecurringTransaction'
 };
 /*
  * Enums
@@ -119,6 +120,23 @@ export const TransactionScalarFieldEnum = {
     accountId: 'accountId',
     categoryId: 'categoryId'
 };
+export const RecurringTransactionScalarFieldEnum = {
+    id: 'id',
+    amount: 'amount',
+    type: 'type',
+    description: 'description',
+    frequency: 'frequency',
+    startDate: 'startDate',
+    nextOccurrence: 'nextOccurrence',
+    endDate: 'endDate',
+    isActive: 'isActive',
+    pausedAt: 'pausedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    userId: 'userId',
+    accountId: 'accountId',
+    categoryId: 'categoryId'
+};
 export const SortOrder = {
     asc: 'asc',
     desc: 'desc'
@@ -158,6 +176,13 @@ export const CategoryOrderByRelevanceFieldEnum = {
     userId: 'userId'
 };
 export const TransactionOrderByRelevanceFieldEnum = {
+    id: 'id',
+    description: 'description',
+    userId: 'userId',
+    accountId: 'accountId',
+    categoryId: 'categoryId'
+};
+export const RecurringTransactionOrderByRelevanceFieldEnum = {
     id: 'id',
     description: 'description',
     userId: 'userId',

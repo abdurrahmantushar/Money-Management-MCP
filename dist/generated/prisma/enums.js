@@ -18,6 +18,12 @@ export const SavingsGoalStatus = {
     COMPLETED: 'COMPLETED',
     CANCELLED: 'CANCELLED'
 };
+export const RecurrenceFrequency = {
+    DAILY: 'DAILY',
+    WEEKLY: 'WEEKLY',
+    MONTHLY: 'MONTHLY',
+    YEARLY: 'YEARLY'
+};
 export const AccountType = {
     CASH: 'CASH',
     BANK: 'BANK',

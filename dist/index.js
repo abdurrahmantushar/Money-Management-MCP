@@ -9,6 +9,7 @@ import { registerTransactionTools } from "./tools/transaction.tools.js";
 import { registerUser } from "./services/user.service.js";
 import { registerCategoryTools } from "./tools/category.tools.js";
 import { registerBudgetTools } from "./tools/budget.tools.js";
+import { registerRecurringTransactionTools } from "./tools/recurring-transaction.tools.js";
 const app = express();
 const mcpServerUrl = new URL("https://money-management-mcp-production.up.railway.app/mcp");
 const oauthMetadata = {
@@ -66,6 +67,7 @@ const handler = createMcpHandler(async (ctx) => {
         registerTransactionTools(server, auth0Sub);
         registerCategoryTools(server, auth0Sub);
         registerBudgetTools(server, auth0Sub);
+        registerRecurringTransactionTools(server, auth0Sub);
         try {
             await registerUser(auth0Sub);
         }

@@ -56,7 +56,8 @@ export const ModelName = {
   SavingsGoal: 'SavingsGoal',
   Account: 'Account',
   Category: 'Category',
-  Transaction: 'Transaction'
+  Transaction: 'Transaction',
+  RecurringTransaction: 'RecurringTransaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -163,6 +164,27 @@ export const TransactionScalarFieldEnum = {
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
 
 
+export const RecurringTransactionScalarFieldEnum = {
+  id: 'id',
+  amount: 'amount',
+  type: 'type',
+  description: 'description',
+  frequency: 'frequency',
+  startDate: 'startDate',
+  nextOccurrence: 'nextOccurrence',
+  endDate: 'endDate',
+  isActive: 'isActive',
+  pausedAt: 'pausedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  userId: 'userId',
+  accountId: 'accountId',
+  categoryId: 'categoryId'
+} as const
+
+export type RecurringTransactionScalarFieldEnum = (typeof RecurringTransactionScalarFieldEnum)[keyof typeof RecurringTransactionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -238,4 +260,15 @@ export const TransactionOrderByRelevanceFieldEnum = {
 } as const
 
 export type TransactionOrderByRelevanceFieldEnum = (typeof TransactionOrderByRelevanceFieldEnum)[keyof typeof TransactionOrderByRelevanceFieldEnum]
+
+
+export const RecurringTransactionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  description: 'description',
+  userId: 'userId',
+  accountId: 'accountId',
+  categoryId: 'categoryId'
+} as const
+
+export type RecurringTransactionOrderByRelevanceFieldEnum = (typeof RecurringTransactionOrderByRelevanceFieldEnum)[keyof typeof RecurringTransactionOrderByRelevanceFieldEnum]
 
